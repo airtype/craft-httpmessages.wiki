@@ -1,5 +1,3 @@
-## PSR-7 Messages
-
 #### What is PSR-7?
 [PSR-7] (http://www.php-fig.org/psr/psr-7/) is an standard concerning HTTP message interfaces defined by [PHP-FIG] (http://www.php-fig.org/), a group dedicated to defining common interfaces that can be utilized by any php framework, package or project.
 
@@ -64,29 +62,3 @@ Because of this creation and returning of a new object, `$immutable` must be red
 Also note the nomenclature of the methods to manipulate mutable and immutable objects. Mutable objects will utilize traditional setters where you **_set_** some property, whereas immutable objects have methods retrieve a clone of the current object **_with_** some property.
 
 For more information as to why PSR-7 chose to implement messages as immutable value objects, have a look at the [PSR-7 meta document] (http://www.php-fig.org/psr/psr-7/meta/#why-value-objects).
-
-## Routing
-
-This plugin does not utilize Yii's built in router. At one point it did, but the router for Yii 1 proved to a bit cumbersome for this application. Instead, this plugin utilizes [Route] (http://route.thephpleague.com/).
-
-When the plugin is initialized, a `CraftRequest` and a `CraftResponse` object are created and passed to a router service.
-
-The router service is aware of any routes that are defined in the `httpmessages.php` config file.
-
-The router service will read the `CraftRequest` object and determine if there are any defined routes that match the current request. If there is a match, the router service will then pass the `CraftRequest` and `CraftResponse` to the middleware runner, which will then move the request and response from one middleware to the next. If there is not a match, then the routing service takes no action and the request is passed on to Craft to continue handling the request as it sees fit. 
-
-After the middleware runner is done running, it will return a `CraftResponse` object. The router service then "sends" the response, writing the body of the response to the page and sending the correct headers.
-
-## Middleware
-
-A middleware a class is primarily responsible for receiving a `Request` and `Response` object and returning a `Response` object. Upon receiving a `Request` and `Response` object, a middleware can decorate the objects according to the needs of the middleware.
-
-A middleware is also aware of the next middleware in the middleware stack, and is responsible for calling that middleware, passing the decorated `Request` and `Response` objects.
-
-For each route defined in the `httpmessages.php` config, a stack of middleware should be defined as well.
-
-![Middleware Diagram](documentation/images/middleware.png)
-
-Above is an example of `Request` and `Response` objects being passed through a stack of middleware. The `?` in the middleware represents an opportunity for the middleware to decorate the `Request` and `Response` object, before passing the objects to the next middleware. Likewise, each middleware has the opportunity to decorate the `Response` object that is returned by the previous middleware.
-
-[Relay] (http://relayphp.com) is utilized for processing the middleware collection. For a more detailed explanation of how it implements middleware, please refer to its documentation.
