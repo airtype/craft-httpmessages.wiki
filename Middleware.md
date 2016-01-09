@@ -1,4 +1,5 @@
 ### What is middleware?
+
 A middleware a class is primarily responsible for receiving a `Request` and `Response` object and returning a `Response` object. Upon receiving a `Request` and `Response` object, a middleware can decorate the objects according to the needs of the middleware.
 
 A middleware is also aware of the next middleware in the middleware stack, and is responsible for calling that middleware, passing the decorated `Request` and `Response` objects.
