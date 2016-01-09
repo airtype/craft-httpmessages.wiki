@@ -1,4 +1,3 @@
-# Understanding PSR-7
 [PSR-7] (http://www.php-fig.org/psr/psr-7/) is an standard around http message interfaces defined by [PHP-FIG] (http://www.php-fig.org/), a group dedicated to defining common interfaces that can be utilized by any php framework, package or project.
 
 By utilizing request and response objects that implement these inferaces, developers have a consistent way of accessing or adding request/response properties. In addition to directly decorating these objects, developers can easily implement with a variety third-party packages that are also coded to these interfaces. [Route] (http://route.thephpleague.com/) and [Relay] (http://relayphp.com) are two such packages that are also included in this plugin.
