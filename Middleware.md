@@ -6,7 +6,7 @@ A middleware is also aware of the next middleware in the middleware stack, and i
 
 For each route defined in the `httpmessages.php` config, a stack of middleware should be defined as well.
 
-![Middleware Diagram](https://github.com/airtype/httpmessages/wiki/images/middleware.png)
+![Middleware Diagram](https://github.com/airtype/httpmessages/tree/master/wiki/images/middleware.png)
 
 Above is an example of `Request` and `Response` objects being passed through a stack of middleware. The `?` in the middleware represents an opportunity for the middleware to decorate the `Request` and `Response` object, before passing the objects to the next middleware. Likewise, each middleware has the opportunity to decorate the `Response` object that is returned by the previous middleware.
 
