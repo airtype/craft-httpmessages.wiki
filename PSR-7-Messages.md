@@ -12,7 +12,7 @@ PSR-7 aims consider any form of communication a message. Requests and responses 
 
 This plugin creates base `Request`, `ServerRequest` and `Response` objects that implement the PSR-7 interfaces. In addition, this plugin extends a `ServerRequest` as a `CraftRequest`, adding Craft specific properties to the `ServerRequest` object. Likewise, the `Response` object is also extended as a `CraftResponse` object.
 
-#### Message Immutability
+#### Understanding Message Immutability
 Since `CraftRequest` and `CraftResponse` objects will be manipulated, **_it is important to understand that objects that implement PSR-7 interfaces are immutable._**
 
 Consider the following basic code examples, while paying particular attention to how property `some_property` is defined in each example.
