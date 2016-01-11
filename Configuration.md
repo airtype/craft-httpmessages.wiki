@@ -9,6 +9,7 @@ Consider the following format:
 return [
 
     'routes' => [
+
         [
             'pattern' => '<uri path pattern>',
             'methods' => [
@@ -21,6 +22,7 @@ return [
                 ],
             ],
         ],
+
     ],
     
 ];
@@ -29,14 +31,13 @@ The `routes` key of the config array should be an array of associative arrays. E
 
 ```php
 [
-    'pattern' => '/some/path',
+    'pattern' => '<uri path pattern>',
     'methods' => [
-        'GET' => [
-            'middleware' => [],
-        ],
-        'POST' => [
+        '<http method>' => [
             'middleware' => [
-                '<'
+                '<middleware handle>' => [
+                    '<config key>' => '<config value>',
+                ],
             ],
         ],
     ],
@@ -45,4 +46,6 @@ The `routes` key of the config array should be an array of associative arrays. E
 The `pattern` attribute's value is used by the router to see if the requested path matches.
 
 The `methods` attribute defines what methods are allowed for the defined pattern. Each method is defined as a key, with the value being an associative array that defines a configuration for that specific route.
+
+The middleware will be executed in the order of the middleware configurations found in the `middleware` key. Each middleware should also have an associative assigned to it's `<middleware handle>`. This array will act as a config specific to that middleware. 
 
