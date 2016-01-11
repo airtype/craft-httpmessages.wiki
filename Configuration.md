@@ -88,3 +88,9 @@ return [
 ];
 ```
 
+The config above registers two route patterns. The route parameters defined in the pattern will be accessible like so.
+
+```php
+$element_type = $request->getAttribute('elementType');
+$element_id = $request->getAttribute('elementId');
+```
