@@ -8,16 +8,9 @@ return [
 
     'routes' => [
 
-        '/path/to/endpoint/a' => [
-            'GET' => [
-                ['middlewareA']
-            ],
-        ],
-
-        '/path/to/endpoint/b' => [
-            'default' => ['middlewareB', 'middlewareC'],
-            'GET' => [
-                ['middlewareA']
+        '<pattern>' => [
+            '<http method>' => [
+                '<middleware handle>'
             ],
         ],
 
@@ -25,5 +18,12 @@ return [
 
 ];
 ```
-### Routes
-The `routes` key of the config array should be an array of associative arrays. Each associative array key will define the pattern of a route that will be registered. Below is the configuration of a single route.
+##### Patterns
+(todo)
+
+##### Http Methods
+(todo)
+
+##### Middleware Handles
+(todo)
+
