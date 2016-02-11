@@ -10,7 +10,7 @@ return [
 
         '<pattern>' => [
             '<http method>' => [
-                '<middleware handle>'
+                '<middleware handle>' => [<middleware config>]
             ],
         ],
 
