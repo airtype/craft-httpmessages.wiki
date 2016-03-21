@@ -46,7 +46,7 @@ class MyMiddleware
     /**
      * Invoke
      *
-     * @return void
+     * @return Response Response
      */
     public function __invoke(Request $request, Response $response, callable $next)
     {
