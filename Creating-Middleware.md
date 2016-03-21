@@ -23,6 +23,41 @@ public function registerHttpMessagesMiddlewareHandle()
  */
 public function registerHttpMessagesMiddlewareClass()
 {
-    return '\\HttpMessagesCommerceMiddleware\\Middleware\\CommerceMiddleware';
+    return '\\MyNamespace\\Middleware\\MyMiddleware';
+}
+```
+
+#### Creating the Middleware Class
+To create a middleware, create a class using the basic template below and ensure that this class gets some somehow, usually in a via your custom middleware plugin class.
+
+Remember that a middleware has two responsibilities:
+1. Call the next middleware, passing the Request and Response objects to it.
+2. Return a Response object.
+
+```php
+<?php
+namespace MyNamespace\Middleware;
+
+use HttpMessages\Http\CraftRequest as Request;
+use HttpMessages\Http\CraftResponse as Response;
+
+class MyMiddleware
+{
+    /**
+     * Invoke
+     *
+     * @return void
+     */
+    public function __invoke(Request $request, Response $response, callable $next)
+    {
+        // Do something
+
+        $response = $next($request, $response);
+
+        // Do something
+
+        return $response;
+    }
+
 }
 ```
