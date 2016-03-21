@@ -7,4 +7,4 @@ Welcome to the Http Messages plugin documentation. This is still a work in progr
  * [Routing] (https://github.com/airtype/httpmessages/wiki/Routing)
  * [Middleware] (https://github.com/airtype/httpmessages/wiki/Middleware)
 4. [Configuration] (https://github.com/airtype/httpmessages/wiki/Configuration)
-5. Creating Middleware
+5. [Creating Middleware] (https://github.com/airtype/httpmessages/wiki/Creating-Middleware)
