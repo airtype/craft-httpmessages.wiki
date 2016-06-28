@@ -2,7 +2,7 @@
 2. [Installing and Updating] (https://github.com/airtype/httpmessages/wiki/Installing-and-Updating)
 3. [Core Concepts] (https://github.com/airtype/httpmessages/wiki/Core-Concepts)
  * [PSR-7 Messages] (https://github.com/airtype/httpmessages/wiki/PSR-7-Messages)
- * [Routing] (https://github.com/airtype/httpmessages/wiki/Routing)
  * [Middleware] (https://github.com/airtype/httpmessages/wiki/Middleware)
+ * [Routing] (https://github.com/airtype/httpmessages/wiki/Routing)
 4. [Configuration] (https://github.com/airtype/httpmessages/wiki/Configuration)
 5. [Creating Middleware] (https://github.com/airtype/httpmessage/wiki/Creating-Middleware)
