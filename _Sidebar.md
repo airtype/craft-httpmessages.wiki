@@ -1,5 +1,5 @@
 1. [Requirements] (https://github.com/airtype/httpmessages/wiki/Requirements)
-2. [Installation] (https://github.com/airtype/httpmessages/wiki/Installation)
+2. [Installing and Updating] (https://github.com/airtype/httpmessages/wiki/Installing-and-Updating)
 3. [Core Concepts] (https://github.com/airtype/httpmessages/wiki/Core-Concepts)
  * [PSR-7 Messages] (https://github.com/airtype/httpmessages/wiki/PSR-7-Messages)
  * [Routing] (https://github.com/airtype/httpmessages/wiki/Routing)
