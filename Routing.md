@@ -1,4 +1,4 @@
-A route definition for HttpMessages can be seen below.
+The pattern for route definitions can be seen below.
 
 ```php
 <?php
@@ -12,7 +12,12 @@ return [
     ],
 ];
 ```
+Things to note:
+ * `<pattern>` keys utilize Craft's native routing patterns.
+ * Each http verb must be explicitly defined to be utilized.
+ * The array of middleware will be merged with the global middleware defined in the `httpmessages.php` config file.
 
+In practice, route definitions will look similar to the following.
 ```php
 <?php
 
@@ -82,7 +87,3 @@ return [
 
 ];
 ```
-
-The `<pattern>` key defines the route to be targeted. It utilizes Craft's native routing patterns.
-
-The `<http verb>` key defines 
