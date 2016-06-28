@@ -1,9 +1,88 @@
-This plugin does not utilize Yii's built in router. At one point it did, but the router for Yii 1 proved to a bit cumbersome for this application. Instead, this plugin utilizes [Route] (http://route.thephpleague.com/).
+A route definition for HttpMessages can be seen below.
 
-When the plugin is initialized, a `CraftRequest` and a `CraftResponse` object are created and passed to a router service.
+```php
+<?php
 
-The router service is aware of any routes that are defined in the `httpmessages.php` config file.
+return [
+    '<pattern>' => [
+        '<http verb>' => [
+            <middleware>,
+            <middleware>
+        ],
+    ],
+];
+```
 
-The router service will read the `CraftRequest` object and determine if there are any defined routes that match the current request. If there is a match, the router service will then pass the `CraftRequest` and `CraftResponse` to the middleware runner, which will then move the request and response from one middleware to the next. If there is not a match, then the routing service takes no action and the request is passed on to Craft to continue handling the request as it sees fit. 
+```php
+<?php
 
-After the middleware runner is done running, it will return a `CraftResponse` object. The router service then "sends" the response, writing the body of the response to the page and sending the correct headers.
+use Psr7Middlewares\Middleware;
+use Craft\HttpMessages_Middleware;
+
+return [
+    '/api/user' => [
+        'GET' => [
+            Middleware::responseTime(),
+
+            HttpMessages_Middleware::kernel()
+                ->setController('Craft\\UserController')
+                ->setMethod('index'),
+        ],
+    ],
+
+    '/api/user/(?P<id>\d+)' => [
+        'GET' => [
+            Middleware::responseTime(),
+
+            HttpMessages_Middleware::fractal()
+                ->setTransformer('Craft\\OrderTransformer'),
+
+            HttpMessages_Middleware::kernel()
+                ->setController('Craft\\UserController')
+                ->setMethod('show'),
+        ],
+
+        'POST' => [
+            Middleware::responseTime(),
+
+            HttpMessages_Middleware::csrf(),
+
+            HttpMessages_Middleware::fractal(),
+
+            HttpMessages_Middleware::kernel()
+                ->setController('Craft\\UserController')
+                ->setMethod('create'),
+        ],
+
+        'PUT' => [
+            Middleware::responseTime(),
+
+            HttpMessages_Middleware::csrf(),
+
+            HttpMessages_Middleware::fractal(),
+
+            HttpMessages_Middleware::kernel()
+                ->setController('Craft\\UserController')
+                ->setMethod('update'),
+        ],
+
+        'DELETE' => [
+            Middleware::responseTime(),
+
+            HttpMessages_Middleware::csrf(),
+
+            HttpMessages_Middleware::fractal(),
+
+            HttpMessages_Middleware::kernel()
+                ->setController('Craft\\UserController')
+                ->setMethod('delete'),
+        ],
+
+    ],
+
+];
+```
+
+The `<pattern>` key defines the route to be targeted. It utilizes Craft's native routing patterns.
+
+The `<http verb>` key defines 
