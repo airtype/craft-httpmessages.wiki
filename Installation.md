@@ -1,6 +1,5 @@
-### Manual Installation
+### Installation
 
-Download the latest release here. Unzip the archive. Rename the directory to `httpmessages` and move it to the `craft/plugins` directory.
+Run `composer require airtype/craft-httpmessages` in the root of your project.
 
-### Installation as a Git Submodule
-(todo)
+HttpMessages utilizes [Composer Installers](https://github.com/composer/installers), a library that allows Craft plugins to be installed and managed via Composer. After installation, the library will automatically move the `httpmessages` plugin from the `vendor` directory to `craft/plugins`
