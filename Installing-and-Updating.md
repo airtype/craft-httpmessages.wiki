@@ -1,4 +1,4 @@
-### Installation
+### Installing
 
 Run `composer require airtype/craft-httpmessages` in the root of your project.
 
